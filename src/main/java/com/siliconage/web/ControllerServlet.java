@@ -79,6 +79,10 @@ public abstract class ControllerServlet extends HttpServlet {
 		return true;
 	}
 	
+	protected boolean allowPatch() {
+		return true;
+	}
+	
 	@Override
 	public void doGet(HttpServletRequest argRequest, HttpServletResponse argResponse) throws ServletException, IOException {
 		if (allowGet()) {
@@ -94,6 +98,15 @@ public abstract class ControllerServlet extends HttpServlet {
 			process(argRequest, argResponse);
 		} else {
 			forbiddenMethod(argRequest, argResponse, "POST");
+		}
+	}
+	
+	@Override
+	public void doPatch(HttpServletRequest argRequest, HttpServletResponse argResponse) throws ServletException, IOException {
+		if (allowPatch()) {
+			process(argRequest, argResponse);
+		} else {
+			forbiddenMethod(argRequest, argResponse, "PATCH");
 		}
 	}
 	
